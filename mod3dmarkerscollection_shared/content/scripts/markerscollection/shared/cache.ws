@@ -23,6 +23,18 @@ class TDMC_Cache {
         .GetCommonMapManager()
         .GetMapPinInstances(theGame.GetWorld().GetPath());
   }
+
+  //////////////////////////////////////////////////////////////////////////////
+  // the distance display oneliner logic
+  private var distance_display_oneliner: TDMC_OnelinerDistanceDisplay;
+  public function getDistanceDisplayOneliner(): TDMC_OnelinerDistanceDisplay {
+    if (!this.distance_display_oneliner) {
+      this.distance_display_oneliner = new TDMC_OnelinerDistanceDisplay in this;
+      this.distance_display_oneliner.current_offset = 1.0;
+    }
+
+    return this.distance_display_oneliner;
+  }
 }
 
 function TDMC_CacheGet(): TDMC_Cache {

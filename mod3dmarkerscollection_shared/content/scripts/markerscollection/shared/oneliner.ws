@@ -1,25 +1,99 @@
 class TDMC_Oneliner extends SU_Oneliner {
+  private var distance_display_oneliner: TDMC_OnelinerDistanceDisplay;
+
+  /// Y offset that is given to the distance display oneliner in pixels.
+  private var distance_display_y_offset: float;
+  default distance_display_y_offset = 12.0f;
+
   function init(position: Vector, text: string): TDMC_Oneliner {
     this.position = position;
-    this.text = text;
+    this.setText(text);
 
     return this;
   }
 
-  private var was_visible_by_senses: bool;
+  function register() {
+    super.register();
+
+    this.distance_display_oneliner = TDMC_CacheGet()
+      .getDistanceDisplayOneliner();
+  }
+
+  public var was_visible_by_senses: bool;
   function getVisible(player_position: Vector): bool {
+    var offset_from_center: float;
+
+    offset_from_center = AbsF(0.5 - this.cached_screen_position.X);
     if (theGame.IsFocusModeActive()) {
       this.was_visible_by_senses = true;
       this.setOpacity(1);
+
+      if (
+        offset_from_center < 0.15
+        && offset_from_center < this.distance_display_oneliner.current_offset
+      ) {
+        this.distance_display_oneliner
+          .followOneliner(this, offset_from_center, this.distance_display_y_offset);
+      }
 
       return true;
     }
 
     // the opacity is lowered as the OL drifts away from the center of the screen
-    this.setOpacity(1 - AbsF(0.5 - this.cached_screen_position.X) * 3);
+    this.setOpacity(1 - offset_from_center * 3);
     this.was_visible_by_senses = this.opacity > 0;
 
+    if (this.was_visible_by_senses) {
+      if (
+        offset_from_center < 0.15
+        && offset_from_center < this.distance_display_oneliner.current_offset
+      ) {
+        this.distance_display_oneliner
+          .followOneliner(this, offset_from_center, this.distance_display_y_offset);
+      }
+    }
+
     return this.was_visible_by_senses;
+  }
+}
+
+/// A oneliner whose job is to display the distance from the player to another
+/// oneliner.
+class TDMC_OnelinerDistanceDisplay extends TDMC_Oneliner {
+  public var current_offset: float;
+  default current_offset = 1.0;
+
+  private var y_offset: float;
+  private var followed_oneliner: TDMC_Oneliner;
+  public function followOneliner(other: TDMC_Oneliner, x_offset: float, y_offset: float) {
+    this.followed_oneliner = other;
+    this.current_offset = x_offset;
+    this.y_offset = y_offset;
+    this.register();
+  }
+
+  function getVisible(player_position: Vector): bool {
+    if (this.followed_oneliner && this.followed_oneliner.was_visible_by_senses) {
+      this.position = this.followed_oneliner.getPosition() /* + Vector(0, 0, -0.5) */;
+      this.text = FloorF(VecDistance2D(player_position, this.position)) + "m";
+      this.setOpacity(this.followed_oneliner.opacity);
+      this.current_offset = 1.0;
+      this.update();
+      return true;
+    }
+
+    this.unregister();
+    return false;
+  }
+
+  function getScreenPosition(
+    hud: CR4ScriptedHud,
+    out screen_position: Vector
+  ): bool {
+    var result: bool = super.getScreenPosition(hud, screen_position);
+    screen_position.Y += this.y_offset;
+
+    return result;
   }
 }
 

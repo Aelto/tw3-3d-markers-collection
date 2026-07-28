@@ -35,7 +35,7 @@ class TDMCFT_Oneliner extends TDMC_OnelinerUnique {
   function prepare(
     out local_map_pins: array<SCommonMapPinInstance>
   ): TDMCFT_Oneliner {
-    this.text = "<img src='img://icons/markers/icon_signpost.png' height='32' width='32' />";
+    this.setText("<img src='img://icons/markers/icon_signpost.png' height='32' width='32' />");
     this.offset = Vector(0, 0, 1.0);
 
     this.updateMapPinsCache(local_map_pins);

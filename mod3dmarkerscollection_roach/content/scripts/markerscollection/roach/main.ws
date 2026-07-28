@@ -50,7 +50,7 @@ class TDMCRO extends TDMC_Oneliner {
   public var roach: CNewNPC;
 
   function prepare(): TDMCRO {
-    this.text = "<img src='img://icons/markers/icon_horse.png' height='32' width='32' />";
+    this.setText("<img src='img://icons/markers/icon_horse.png' height='32' width='32' />");
     this.offset = Vector(0, 0, 2.5);
 
     return this;

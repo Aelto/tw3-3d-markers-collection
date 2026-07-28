@@ -47,6 +47,7 @@ function HighlightObjective(objective: CJournalQuestObjective) {
 
 class TDMCAQ_Oneliner extends TDMC_OnelinerWithCache {
   default tag = "TDMCAQ";
+  default distance_display_y_offset = 40.0f;
 
   function prepare(
     out local_map_pins: array<SCommonMapPinInstance>
@@ -76,10 +77,12 @@ class TDMCAQ_Oneliner extends TDMC_OnelinerWithCache {
     }
 
     // then update the pin's text to match the currently tracked quest:
-    this.text = "<img src='img://icons/inventory/other/squarecoin.dds' height='18' width='18' /><br/>"
+    this.setText(
+      "<img src='img://icons/inventory/other/squarecoin.dds' height='18' width='18' /><br/>"
       + "<font size='16'>"
       + GetLocStringById(tracked_quest.GetTitleStringId())
-      + "</font>";
+      + "</font>"
+    );
     this.update();
   }
 

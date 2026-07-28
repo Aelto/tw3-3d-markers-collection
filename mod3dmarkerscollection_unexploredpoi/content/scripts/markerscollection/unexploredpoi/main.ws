@@ -140,7 +140,7 @@ class TDMCUP_Oneliner extends TDMC_Oneliner {
   default tag = "TDMCUP";
 
   function prepare(): TDMCUP_Oneliner {
-    this.text = "<img src='img://icons/markers/icon_point_of_interest.png' height='32' width='32' />";
+    this.setText("<img src='img://icons/markers/icon_point_of_interest.png' height='32' width='32' />");
     this.offset = Vector(0, 0, 5.0);
 
     return this;
