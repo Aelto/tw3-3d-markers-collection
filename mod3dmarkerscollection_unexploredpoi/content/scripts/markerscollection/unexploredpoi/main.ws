@@ -20,6 +20,7 @@ function cacheLocalMapPins() {
   var k: int;
   wrappedMethod();
 
+  this.unexploredpoi_pins.Clear();
   for (k = 0; k < this.local_map_pins.Size(); k += 1) {
     if (
       local_map_pins[k].isDiscovered || local_map_pins[k].isDisabled
