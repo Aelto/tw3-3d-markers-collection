@@ -74,6 +74,10 @@ function TDMCUP_updateUnexploredPoiPins(cache: TDMC_Cache) {
 
   pins_by_cardinal = TDMCUP_getPinsByCardinalDirection(cache.unexploredpoi_pins);
   for (k = 0; k < pins_by_cardinal.Size(); k += 1) {
+    if (k >= cache.unexploredpoi_oneliners.Size()) {
+      continue;
+    }
+
     if (pins_by_cardinal[k].X == 0 && pins_by_cardinal[k].Y == 0) {
       continue;
     }
