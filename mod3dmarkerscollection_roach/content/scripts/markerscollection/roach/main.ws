@@ -65,7 +65,7 @@ class TDMCRO extends TDMC_Oneliner {
   }
 
   function getVisible(player_position: Vector): bool {
-    return VecDistanceSquared(this.position, player_position) > 5 * 5
+    return !thePlayer.IsUsingHorse()
         && super.getVisible(player_position);
   }
 }
