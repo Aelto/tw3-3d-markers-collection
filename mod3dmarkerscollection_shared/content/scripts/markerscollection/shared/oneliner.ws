@@ -3,7 +3,7 @@ class TDMC_Oneliner extends SU_Oneliner {
 
   /// Y offset that is given to the distance display oneliner in pixels.
   private var distance_display_y_offset: float;
-  default distance_display_y_offset = 12.0f;
+  default distance_display_y_offset = 8.0f;
 
   function init(position: Vector, text: string): TDMC_Oneliner {
     this.position = position;
@@ -75,7 +75,9 @@ class TDMC_OnelinerDistanceDisplay extends TDMC_Oneliner {
   function getVisible(player_position: Vector): bool {
     if (this.followed_oneliner && this.followed_oneliner.was_visible_by_senses) {
       this.position = this.followed_oneliner.getPosition() /* + Vector(0, 0, -0.5) */;
-      this.text = FloorF(VecDistance2D(player_position, this.position)) + "m";
+      this.text = "<font size='16'>" +
+        FloorF(VecDistance2D(player_position, this.position)) + "m"
+        + "</font>";
       this.setOpacity(this.followed_oneliner.opacity);
       this.current_offset = 1.0;
       this.update();
