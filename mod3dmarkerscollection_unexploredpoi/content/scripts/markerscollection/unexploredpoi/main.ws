@@ -79,6 +79,7 @@ function TDMCUP_updateUnexploredPoiPins(cache: TDMC_Cache) {
     }
 
     if (pins_by_cardinal[k].X == 0 && pins_by_cardinal[k].Y == 0) {
+      cache.unexploredpoi_oneliners[k].unregister();
       continue;
     }
 
