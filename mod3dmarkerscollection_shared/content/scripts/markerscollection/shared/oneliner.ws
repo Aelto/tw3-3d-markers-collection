@@ -84,7 +84,6 @@ class TDMC_OnelinerDistanceDisplay extends TDMC_Oneliner {
       return true;
     }
 
-    this.unregister();
     return false;
   }
 
@@ -93,7 +92,10 @@ class TDMC_OnelinerDistanceDisplay extends TDMC_Oneliner {
     out screen_position: Vector
   ): bool {
     var result: bool = super.getScreenPosition(hud, screen_position);
-    screen_position.Y += this.y_offset;
+
+    // only increase the Y position if result is `true`, or `1` when cast to an
+    // integer.
+    screen_position.Y += this.y_offset * (int)result;
 
     return result;
   }
