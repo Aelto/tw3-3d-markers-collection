@@ -62,9 +62,9 @@ function onIntervalFast() {
 function SetEntityMapPinDiscoveredScript(
   isFastTravelPoint: bool,
   tag: name,
-  optional set: bool
+  optional enabled: bool
 ) {
-  wrappedMethod(isFastTravelPoint, tag, set);
+  wrappedMethod(isFastTravelPoint, tag, enabled);
   TDMCUP_updateUnexploredPoiPins(TDMC_CacheGet());
 }
 

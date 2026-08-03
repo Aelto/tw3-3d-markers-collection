@@ -2,30 +2,46 @@
 /// Timer that runs at a fast interval
 @addMethod(W3PlayerWitcher)
 timer function TDMC_intervalFast(dt: float, id: int) {
-  this.TDMC_cache.onIntervalFast();
+  if (this.TDMC_cache) {
+    this.TDMC_cache.onIntervalFast();
+  }
 }
 
 /// Timer that runs at a medium interval
 @addMethod(W3PlayerWitcher)
 timer function TDMC_intervalMedium(dt: float, id: int) {
-  this.TDMC_cache.onIntervalMedium();
+  if (this.TDMC_cache) {
+    this.TDMC_cache.onIntervalMedium();
+  }
 }
 
 /// Timer that runs at a medium interval
 @addMethod(W3PlayerWitcher)
 timer function TDMC_initialize(dt: float, id: int) {
+  if (
+    theGame.IsLoadingScreenVideoPlaying()
+    || theInput.GetContext() != 'Exploration'
+  ) {
+    this.AddTimer('TDMC_initialize', 1.0);
+    return;
+  }
+
+  this.TDMC_cache = new TDMC_Cache in this;
   this.TDMC_cache.initialize();
+
+  this.RemoveTimer('TDMC_intervalFast');
+  this.AddTimer('TDMC_intervalFast', 5.0, true);
+
+  this.RemoveTimer('TDMC_intervalMedium');
+  this.AddTimer('TDMC_intervalMedium', 15.0, true);
 }
 
 @wrapMethod(W3PlayerWitcher)
-function OnSpawned(spawnData : SEntitySpawnData) {
+function OnSpawned(spawnData : SEntitySpawnData) { // an event
   var result: bool;
   result = wrappedMethod(spawnData);
 
-  this.TDMC_cache = new TDMC_Cache in this;
-  this.AddTimer('TDMC_initialize', 5.0, false);
-  this.AddTimer('TDMC_intervalFast', 5.0, true);
-  this.AddTimer('TDMC_intervalMedium', 15.0, true);
+  this.AddTimer('TDMC_initialize', 5.0);
 
   return result;
 }
