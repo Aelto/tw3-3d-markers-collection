@@ -1,0 +1,13 @@
+{
+  "name": "3dmarkerscollection",
+  "modName": "3dmarkerscollection",
+  "version": "1.0",
+  "gameVersion": "28",
+  "description": "An attempt at slowly crafting a collection of standalone mods that offer 3D markers for various features of the game.",
+  "author": "",
+  "idSpace": 10000000,
+  "workshopId": 0,
+  "succesfullyCooked": false,
+  "dependencies": [],
+  "useLooseScripts": false
+}
