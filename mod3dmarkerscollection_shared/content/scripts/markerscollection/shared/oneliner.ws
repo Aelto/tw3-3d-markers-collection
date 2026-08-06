@@ -73,13 +73,19 @@ class TDMC_OnelinerDistanceDisplay extends TDMC_Oneliner {
   }
 
   function getVisible(player_position: Vector): bool {
-    if (this.followed_oneliner && this.followed_oneliner.was_visible_by_senses) {
-      this.position = this.followed_oneliner.getPosition() /* + Vector(0, 0, -0.5) */;
+    if (
+      this.followed_oneliner
+      && this.followed_oneliner.getVisible(player_position)
+    ) {
+      this.current_offset = 1.0;
+      this.position = this.followed_oneliner.getPosition();
+      this.setOpacity(this.followed_oneliner.opacity);
+
       this.text = "<font size='16'>" +
         FloorF(VecDistance2D(player_position, this.position)) + "m"
         + "</font>";
-      this.setOpacity(this.followed_oneliner.opacity);
-      this.current_offset = 1.0;
+
+
       this.update();
       return true;
     }
