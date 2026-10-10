@@ -26,24 +26,56 @@ function onIntervalFast() {
   this.activequest_oneliner.updateToCurrentlyTrackedQuest();
 }
 
+////////////////////////////////////////////////////////////////////////////////
+// wraps to react to quest updates
+
+/// forces a refresh of the map pins & the oneliner after it so that it uses
+/// the updated quest title, and most importantly the updated map pin location.
+///
+/// Without a forced refresh of the map pins, because it uses a cached list the
+/// highlighted map pin is still the old one until the timer that refreshes the
+/// cache runs.
+function TMDCAQ_refreshPinsAndOneliner() {
+	var local_map_pins: array<SCommonMapPinInstance>;
+
+	local_map_pins = theGame
+      .GetCommonMapManager()
+      .GetMapPinInstances(theGame.GetWorld().GetPath());
+
+  TDMC_CacheGet().activequest_oneliner.updateMapPinsCache(local_map_pins);
+  TDMC_CacheGet().activequest_oneliner.updateToCurrentlyTrackedQuest();
+}
+
+
+@wrapMethod(CR4HudModuleQuests)
+function OnHighlightNextObjective(action: SInputAction) {
+	TMDCAQ_refreshPinsAndOneliner();
+
+  return wrappedMethod(action);
+}
+
+@wrapMethod(CR4HudModuleQuests)
+function OnQuestTrackingStarted(journalQuest: CJournalQuest) {
+	TMDCAQ_refreshPinsAndOneliner();
+
+  wrappedMethod(journalQuest);
+}
 
 @wrapMethod(CR4HudModuleQuests)
 function UpdateObjectives() {
   wrappedMethod();
 
-  TDMC_CacheGet()
-    .activequest_oneliner
-    .updateToCurrentlyTrackedQuest();
+  TMDCAQ_refreshPinsAndOneliner();
 }
 
 @wrapMethod(CR4HudModuleQuests)
 function HighlightObjective(objective: CJournalQuestObjective) {
   wrappedMethod(objective);
 
-  TDMC_CacheGet()
-    .activequest_oneliner
-    .updateToCurrentlyTrackedQuest();
+  TMDCAQ_refreshPinsAndOneliner();
 }
+
+////////////////////////////////////////////////////////////////////////////////
 
 class TDMCAQ_Oneliner extends TDMC_OnelinerWithCache {
   default tag = "TDMCAQ";
@@ -70,7 +102,7 @@ class TDMCAQ_Oneliner extends TDMC_OnelinerWithCache {
 
     for (k = 0; k < this.cached_map_pins.Size(); k += 1) {
       if (!this.cached_map_pins[k].isHighlighted) {
-        return;
+        continue;
       }
 
       this.setPositionIfTracked(tracked_quest, this.cached_map_pins[k]);
@@ -83,6 +115,7 @@ class TDMCAQ_Oneliner extends TDMC_OnelinerWithCache {
       + GetLocStringById(tracked_quest.GetTitleStringId())
       + "</font>"
     );
+
     this.update();
   }
 
