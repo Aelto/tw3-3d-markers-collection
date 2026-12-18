@@ -3,16 +3,11 @@ var fasttravel_oneliners: array<TDMCFT_Oneliner>;
 
 @wrapMethod(TDMC_Cache)
 function initialize() {
-  var local_map_pins: array<SCommonMapPinInstance>;
   wrappedMethod();
 
-  local_map_pins = theGame
-      .GetCommonMapManager()
-      .GetMapPinInstances(theGame.GetWorld().GetPath());
-
   this.fasttravel_oneliners.Clear();
-  this.fasttravel_oneliners.PushBack((new TDMCFT_Oneliner in this).prepare("icon_signpost.png", 'RoadSign', false, local_map_pins));
-  this.fasttravel_oneliners.PushBack((new TDMCFT_Oneliner in this).prepare("icon_harbour.png", 'Harbor', true, local_map_pins));
+  this.fasttravel_oneliners.PushBack((new TDMCFT_Oneliner in this).prepare("icon_signpost.png", 'RoadSign', false, this.local_map_pins));
+  this.fasttravel_oneliners.PushBack((new TDMCFT_Oneliner in this).prepare("icon_harbour.png", 'Harbor', true, this.local_map_pins));
 }
 
 @wrapMethod(TDMC_Cache)
