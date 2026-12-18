@@ -45,7 +45,7 @@ function onIntervalFast() {
 }
 
 class TDMCRO extends TDMC_Oneliner {
-  default tag = "TDMCUP";
+  default tag = "TDMCRO";
 
   public var roach: CNewNPC;
 
