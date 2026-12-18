@@ -3,15 +3,10 @@ var activequest_oneliner: TDMCAQ_Oneliner;
 
 @wrapMethod(TDMC_Cache)
 function initialize() {
-  var local_map_pins: array<SCommonMapPinInstance>;
   wrappedMethod();
 
-  local_map_pins = theGame
-      .GetCommonMapManager()
-      .GetMapPinInstances(theGame.GetWorld().GetPath());
-
   this.activequest_oneliner = (new TDMCAQ_Oneliner in this)
-    .prepare(local_map_pins);
+    .prepare(this.local_map_pins);
 }
 
 @wrapMethod(TDMC_Cache)
