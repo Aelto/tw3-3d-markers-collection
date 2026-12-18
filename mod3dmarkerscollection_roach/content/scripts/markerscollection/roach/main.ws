@@ -46,6 +46,7 @@ function onIntervalFast() {
 
 class TDMCRO extends TDMC_Oneliner {
   default tag = "TDMCRO";
+  default render_distance = 250;
 
   public var roach: CNewNPC;
 
