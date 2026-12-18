@@ -58,6 +58,7 @@ class TDMCFT_Oneliner extends TDMC_OnelinerUnique {
   }
 
   protected function shouldMapPinBeCached(out pin: SCommonMapPinInstance): bool {
-    return pin.type == this.visible_type;
+    return pin.isDiscovered
+        && pin.type == this.visible_type;
   }
 }
