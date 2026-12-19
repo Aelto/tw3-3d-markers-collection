@@ -6,8 +6,16 @@ function initialize() {
   wrappedMethod();
 
   this.noticeboard_oneliners.Clear();
-  this.noticeboard_oneliners.PushBack((new TDMCNB_Oneliner in this).prepare("icon_noticeboard_read.png", 'NoticeBoard', this.local_map_pins));
-  this.noticeboard_oneliners.PushBack((new TDMCNB_Oneliner in this).prepare("icon_noticeboard_unread.png", 'NoticeBoardFull', this.local_map_pins));
+  this.noticeboard_oneliners.PushBack((new TDMCNB_Oneliner in this).prepare(
+    "icon_noticeboard_read.png",
+    'NoticeBoard',
+    this.local_map_pins
+  ));
+  this.noticeboard_oneliners.PushBack((new TDMCNB_Oneliner in this).prepare(
+    "icon_noticeboard_unread.png",
+    'NoticeBoardFull',
+    this.local_map_pins
+  ));
 }
 
 @wrapMethod(TDMC_Cache)
@@ -42,7 +50,7 @@ class TDMCNB_Oneliner extends TDMC_OnelinerUnique {
     out local_map_pins: array<SCommonMapPinInstance>
   ): TDMCNB_Oneliner {
     this.visible_type = visible_type;
-    this.setText("<img src='img://icons/markers/" + icon + "' height='32' width='32' />");
+    this.setText("<img src='img://icons/markers/" + icon + "' height='28' width='28' />");
     this.offset = Vector(0, 0, 1.0);
 
     this.updateMapPinsCache(local_map_pins);
