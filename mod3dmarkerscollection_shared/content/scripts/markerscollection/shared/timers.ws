@@ -45,3 +45,27 @@ function OnSpawned(spawnData : SEntitySpawnData) { // an event
 
   return result;
 }
+
+@wrapMethod
+function SetMapPinStatus(
+  type: EMapPinStatus,
+  tag: name,
+  value: bool,
+  dontChangeIfKnown: bool,
+  dontChangeIfDiscovered: bool
+) {
+  wrappedMethod(type, tag, value, dontChangeIfKnown, dontChangeIfDiscovered);
+
+  TDMC_CacheGet().cacheLocalMapPins();
+}
+
+@wrapMethod
+function EnableStaticMappin(
+  tag : name,
+  enable : bool,
+  isFastTravelPoint : bool
+) {
+  wrappedMethod(tag, enable, isFastTravelPoint);
+
+  TDMC_CacheGet().cacheLocalMapPins();
+}
