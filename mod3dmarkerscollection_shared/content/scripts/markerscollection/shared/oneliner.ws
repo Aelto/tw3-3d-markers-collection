@@ -143,6 +143,18 @@ class TDMC_OnelinerUnique extends TDMC_OnelinerWithCache {
 
   private var cached_distance_to_player: float;
 
+  public function updateMapPinsCache(
+    // out parameter to avoid copying the array
+    out local_map_pins: array<SCommonMapPinInstance>
+  ) {
+    var empty: Vector;
+    super.updateMapPinsCache(local_map_pins);
+    if (this.cached_map_pins.Size() == 0) {
+      this.position = empty;
+      this.unregister();
+    }
+  }
+
   public function lookForCloserMapPin(player_position: Vector) {
     var k: int;
 
