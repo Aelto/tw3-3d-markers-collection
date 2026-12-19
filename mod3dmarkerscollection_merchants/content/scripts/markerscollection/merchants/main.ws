@@ -76,6 +76,15 @@ function initialize() {
         local_map_pins
       )
   );
+
+  this.merchants_oneliners.PushBack(
+    (new TDMCME_Oneliner in thePlayer)
+      .prepare(
+        "icon_stable.png",
+        'Stables',
+        this.local_map_pins
+      )
+  );
 }
 
 @wrapMethod(TDMC_Cache)
