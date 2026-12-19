@@ -7,6 +7,7 @@ precompiled := "./release/precompiled"
 
 release: release-purge release-prepare-dependencies release-prepare-dlc && release-make-all-in-one release-make-precompiled release-zip
   cp -r mod3dmarkerscollection_activequest {{modular}}/mods
+  cp -r mod3dmarkerscollection_questsavailable {{modular}}/mods
   cp -r mod3dmarkerscollection_fasttravels {{modular}}/mods
   cp -r mod3dmarkerscollection_unexploredpoi {{modular}}/mods
   cp -r mod3dmarkerscollection_merchants {{modular}}/mods
