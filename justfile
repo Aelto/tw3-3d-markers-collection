@@ -13,6 +13,7 @@ release: release-purge release-prepare-dependencies release-prepare-dlc && relea
   cp -r mod3dmarkerscollection_merchants {{modular}}/mods
   cp -r mod3dmarkerscollection_stashes {{modular}}/mods
   cp -r mod3dmarkerscollection_roach {{modular}}/mods
+  cp -r mod3dmarkerscollection_magiclamp {{modular}}/mods
   cp -r mod3dmarkerscollection_shared {{modular}}/mods
 
 release-purge:
