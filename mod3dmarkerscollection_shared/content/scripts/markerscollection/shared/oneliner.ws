@@ -197,6 +197,7 @@ class TDMC_OnelinerUnique extends TDMC_OnelinerWithCache {
     }
 
     if (distance < this.cached_distance_to_player) {
+      this.cached_distance_to_player = distance;
       this.position = other.position;
       this.register();
     }
