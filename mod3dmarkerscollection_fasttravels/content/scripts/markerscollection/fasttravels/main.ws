@@ -40,7 +40,7 @@ class TDMCFT_Oneliner extends TDMC_OnelinerUnique {
   default maximum_distance = 250.0f;
 
   private var visible_type: name;
-  private var using_boat: bool;
+  private var sailing: bool;
 
   function prepare(
     icon: string,
@@ -49,7 +49,7 @@ class TDMCFT_Oneliner extends TDMC_OnelinerUnique {
     out local_map_pins: array<SCommonMapPinInstance>
   ): TDMCFT_Oneliner {
     this.visible_type = visible_type;
-    this.using_boat = using_boat;
+    this.sailing = using_boat;
     this.setText("<img src='img://icons/markers/" + icon + "' height='32' width='32' />");
     this.offset = Vector(0, 0, 1.0);
 
@@ -59,7 +59,7 @@ class TDMCFT_Oneliner extends TDMC_OnelinerUnique {
 
   function getVisible(player_position: Vector): bool {
     return super.getVisible(player_position)
-        && thePlayer.IsUsingBoat() == this.using_boat;
+        && thePlayer.IsSailing() == this.sailing;
   }
 
   protected function shouldMapPinBeCached(out pin: SCommonMapPinInstance): bool {
