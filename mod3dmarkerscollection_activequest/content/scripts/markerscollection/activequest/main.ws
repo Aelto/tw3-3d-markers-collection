@@ -1,24 +1,24 @@
 @addField(TDMC_Cache)
-var activequest_oneliner: TDMCAQ_Oneliner;
+var activequest_oneliners: TDMCAQ_Oneliners;
 
 @wrapMethod(TDMC_Cache)
 function initialize() {
   wrappedMethod();
 
-  this.activequest_oneliner = (new TDMCAQ_Oneliner in this)
+  this.activequest_oneliners = (new TDMCAQ_Oneliners in this)
     .prepare(this.local_map_pins);
 }
 
 @wrapMethod(TDMC_Cache)
 function cacheLocalMapPins() {
   wrappedMethod();
-  this.activequest_oneliner.updateMapPinsCache(this.local_map_pins);
+  this.activequest_oneliners.updateMapPinsCache(this.local_map_pins);
 }
 
 @wrapMethod(TDMC_Cache)
 function onIntervalFast() {
   wrappedMethod();
-  this.activequest_oneliner.updateToCurrentlyTrackedQuest();
+  this.activequest_oneliners.updateToCurrentlyTrackedQuest();
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -37,21 +37,21 @@ function TMDCAQ_refreshPinsAndOneliner() {
       .GetCommonMapManager()
       .GetMapPinInstances(theGame.GetWorld().GetPath());
 
-  TDMC_CacheGet().activequest_oneliner.updateMapPinsCache(local_map_pins);
-  TDMC_CacheGet().activequest_oneliner.updateToCurrentlyTrackedQuest();
+  TDMC_CacheGet().activequest_oneliners.updateMapPinsCache(local_map_pins);
+  TDMC_CacheGet().activequest_oneliners.updateToCurrentlyTrackedQuest();
 }
 
 
 @wrapMethod(CR4HudModuleQuests)
 function OnHighlightNextObjective(action: SInputAction) {
-	TMDCAQ_refreshPinsAndOneliner();
+  TMDCAQ_refreshPinsAndOneliner();
 
   return wrappedMethod(action);
 }
 
 @wrapMethod(CR4HudModuleQuests)
 function OnQuestTrackingStarted(journalQuest: CJournalQuest) {
-	TMDCAQ_refreshPinsAndOneliner();
+  TMDCAQ_refreshPinsAndOneliner();
 
   wrappedMethod(journalQuest);
 }
@@ -72,16 +72,31 @@ function HighlightObjective(objective: CJournalQuestObjective) {
 
 ////////////////////////////////////////////////////////////////////////////////
 
-class TDMCAQ_Oneliner extends TDMC_OnelinerWithCache {
-  default tag = "TDMCAQ";
-  default distance_display_y_offset = 40.0f;
+class TDMCAQ_Oneliners {
+  var tracked_quest: CJournalQuest; 
+  var oneliners: array<TDMCAQ_Oneliner>;
+  var cached_map_pins: array<SCommonMapPinInstance>;
 
   function prepare(
     out local_map_pins: array<SCommonMapPinInstance>
-  ): TDMCAQ_Oneliner {
+  ): TDMCAQ_Oneliners {
     this.updateMapPinsCache(local_map_pins);
+    this.updateToCurrentlyTrackedQuest();
 
     return this;
+  }
+
+  public function updateMapPinsCache(
+    out local_map_pins: array<SCommonMapPinInstance>
+  ) {
+    var k: int;
+
+    this.cached_map_pins.Clear();
+    for (k = 0; k < local_map_pins.Size(); k += 1) {
+      if (this.shouldMapPinBeCached(local_map_pins[k])) {
+        this.cached_map_pins.PushBack(local_map_pins[k]);
+      }
+    }
   }
 
   protected function shouldMapPinBeCached(out pin: SCommonMapPinInstance): bool {
@@ -90,34 +105,38 @@ class TDMCAQ_Oneliner extends TDMC_OnelinerWithCache {
 
   public function updateToCurrentlyTrackedQuest() {
     var tracked_quest: CJournalQuest;
-    var k: int;
+    var k, j: int;
 
     tracked_quest = theGame.GetJournalManager()
       .GetTrackedQuest();
 
-    for (k = 0; k < this.cached_map_pins.Size(); k += 1) {
-      if (!this.cached_map_pins[k].isHighlighted) {
-        continue;
+    if (this.tracked_quest != tracked_quest) {
+      this.tracked_quest = tracked_quest;
+
+      for (k = 0; k < this.oneliners.Size(); k += 1) {
+        this.oneliners[k].unregister();
       }
+      this.oneliners.Clear();
 
-      this.setPositionIfTracked(tracked_quest, this.cached_map_pins[k]);
+      for (k = 0; k < this.cached_map_pins.Size(); k += 1) {
+        if (this.isTracked(this.cached_map_pins[k])) {
+          this.oneliners.PushBack((new TDMCAQ_Oneliner in this)
+              .prepare(this.cached_map_pins[k]));
+        }
+      }
+    } else {
+      for (k = 0; k < this.cached_map_pins.Size(); k += 1) {
+        if (this.isTracked(this.cached_map_pins[k])) {
+          this.oneliners[j].setPin(this.cached_map_pins[k]);
+          j += 1;
+        }
+      }
     }
-
-    // then update the pin's text to match the currently tracked quest:
-    this.setText(
-      "<img src='img://icons/markers/icon_quest_active.png' height='32' width='32' /><br/>"
-      + "<font size='16'>"
-      + GetLocStringById(tracked_quest.GetTitleStringId())
-      + "</font>"
-    );
-
-    this.update();
   }
 
-  private function setPositionIfTracked(
-    tracked_quest: CJournalQuest,
+  function isTracked(
     out pin: SCommonMapPinInstance
-  ) {
+  ): bool {
     var objective: CJournalQuestObjective;
     var objective_quest: CJournalQuest;
 
@@ -128,10 +147,49 @@ class TDMCAQ_Oneliner extends TDMC_OnelinerWithCache {
     if (objective) {
       objective_quest = objective.GetParentQuest();
 
-      if (tracked_quest.guid == objective_quest.guid) {
-        this.position = pin.position;
-        this.register();
-      }
+      return this.tracked_quest.guid == objective_quest.guid;
     }
+
+    return false;
+  }
+}
+
+class TDMCAQ_Oneliner extends TDMC_Oneliner {
+  default tag = "TDMCAQ";
+
+  function prepare(
+    out pin: SCommonMapPinInstance
+  ): TDMCAQ_Oneliner {
+    this.updatePin(pin);
+    this.register();
+
+    return this;
+  }
+
+  function setPin(
+    out pin: SCommonMapPinInstance
+  ) {
+    this.updatePin(pin);
+    this.update();
+  }
+
+  private function updatePin(
+    out pin: SCommonMapPinInstance
+  ) {
+    var objective: CJournalQuestObjective;
+
+    objective = (CJournalQuestObjective)theGame
+        .GetJournalManager()
+        .GetEntryByGuid(pin.guid);
+
+    this.setText(
+        "<img src='img://icons/markers/"
+        + (pin.isHighlighted ? "icon_quest_active.png" : "icon_quest_alternative.png")
+        + "' height='32' width='32' /><br/>"
+        + "<font size='16'>"
+        + GetLocStringById(objective.GetTitleStringId())
+        + "</font>"
+    );
+    this.position = pin.position;
   }
 }
