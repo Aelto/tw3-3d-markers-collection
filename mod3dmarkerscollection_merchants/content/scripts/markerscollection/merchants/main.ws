@@ -85,6 +85,51 @@ function initialize() {
         this.local_map_pins
       )
   );
+
+  this.merchants_oneliners.PushBack(
+    (new TDMCME_Oneliner in thePlayer)
+      .prepare(
+        "icon_enchanter.png",
+        'Enchanter',
+        this.local_map_pins
+      )
+  );
+
+  this.merchants_oneliners.PushBack(
+    (new TDMCME_Oneliner in thePlayer)
+      .prepare(
+        "icon_archmaster.png",
+        'Archmaster',
+        this.local_map_pins
+      )
+  );
+
+  this.merchants_oneliners.PushBack(
+    (new TDMCME_Oneliner in thePlayer)
+      .prepare(
+        "icon_cammerlengo.png",
+        'Cammerlengo',
+        this.local_map_pins
+      )
+  );
+
+  this.merchants_oneliners.PushBack(
+    (new TDMCME_Oneliner in thePlayer)
+      .prepare(
+        "icon_dye_merchant.png",
+        'DyeMerchant',
+        this.local_map_pins
+      )
+  );
+
+  this.merchants_oneliners.PushBack(
+    (new TDMCME_Oneliner in thePlayer)
+      .prepare(
+        "icon_wine_merchant.png",
+        'WineMerchant',
+        this.local_map_pins
+      )
+  );
 }
 
 @wrapMethod(TDMC_Cache)
