@@ -57,6 +57,27 @@ function OnQuestTrackingStarted(journalQuest: CJournalQuest) {
 }
 
 @wrapMethod(CR4HudModuleQuests)
+function OnTrackedQuestUpdated(journalQuest: CJournalQuest) {
+  TMDCAQ_refreshPinsAndOneliner();
+
+  wrappedMethod(journalQuest);
+}
+
+@wrapMethod(CR4HudModuleQuests)
+function OnTrackedQuestObjectivesUpdated(journalObjective: CJournalQuestObjective) {
+  TMDCAQ_refreshPinsAndOneliner();
+
+  wrappedMethod(journalObjective);
+}
+
+@wrapMethod(CR4HudModuleQuests)
+function OnTrackedQuestObjectiveHighlighted(journalObjective: CJournalQuestObjective, objectiveIndex: int) {
+  TMDCAQ_refreshPinsAndOneliner();
+
+  wrappedMethod(journalObjective, objectiveIndex);
+}
+
+@wrapMethod(CR4HudModuleQuests)
 function UpdateObjectives() {
   wrappedMethod();
 
