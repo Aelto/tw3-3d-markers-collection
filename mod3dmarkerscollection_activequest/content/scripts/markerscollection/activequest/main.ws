@@ -105,12 +105,18 @@ class TDMCAQ_Oneliners {
 
   public function updateToCurrentlyTrackedQuest() {
     var tracked_quest: CJournalQuest;
-    var k, j: int;
+    var tracked_pins: array<SCommonMapPinInstance>;
+    var k: int;
 
     tracked_quest = theGame.GetJournalManager()
       .GetTrackedQuest();
 
-    if (this.tracked_quest != tracked_quest) {
+    for (k = 0; k < this.cached_map_pins.Size(); k += 1) {
+      if (this.isTracked(this.cached_map_pins[k])) {
+        tracked_pins.PushBack(this.cached_map_pins[k]);
+      }
+    }
+    if (this.tracked_quest != tracked_quest || this.oneliners.Size() != tracked_pins.Size()) {
       this.tracked_quest = tracked_quest;
 
       for (k = 0; k < this.oneliners.Size(); k += 1) {
@@ -118,18 +124,13 @@ class TDMCAQ_Oneliners {
       }
       this.oneliners.Clear();
 
-      for (k = 0; k < this.cached_map_pins.Size(); k += 1) {
-        if (this.isTracked(this.cached_map_pins[k])) {
-          this.oneliners.PushBack((new TDMCAQ_Oneliner in this)
-              .prepare(this.cached_map_pins[k]));
-        }
+      for (k = 0; k < tracked_pins.Size(); k += 1) {
+        this.oneliners.PushBack((new TDMCAQ_Oneliner in this)
+            .prepare(tracked_pins[k]));
       }
     } else {
-      for (k = 0; k < this.cached_map_pins.Size(); k += 1) {
-        if (this.isTracked(this.cached_map_pins[k])) {
-          this.oneliners[j].setPin(this.cached_map_pins[k]);
-          j += 1;
-        }
+      for (k = 0; k < tracked_pins.Size(); k += 1) {
+        this.oneliners[k].setPin(tracked_pins[k]);
       }
     }
   }
