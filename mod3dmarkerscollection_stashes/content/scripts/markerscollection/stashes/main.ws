@@ -30,7 +30,7 @@ class TDMCStash_Oneliner extends TDMC_OnelinerUnique {
     out local_map_pins: array<SCommonMapPinInstance>
   ): TDMCStash_Oneliner {
     this.setText("<img src='img://icons/markers/icon_stash.png' height='32' width='32' />");
-    this.offset = Vector(0, 0, 1.0);
+    this.offset = Vector(0, 0, 0.5);
 
     this.updateMapPinsCache(local_map_pins);
     return this;
