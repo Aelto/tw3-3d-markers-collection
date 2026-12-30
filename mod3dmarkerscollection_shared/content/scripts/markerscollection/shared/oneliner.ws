@@ -23,6 +23,11 @@ class TDMC_Oneliner extends SU_Oneliner {
   function getVisible(player_position: Vector): bool {
     var offset_from_center: float;
 
+    if (!super.getVisible(player_position)) {
+      this.was_visible_by_senses = false;
+      return false;
+    }
+
     offset_from_center = AbsF(0.5 - this.cached_screen_position.X);
     if (theGame.IsFocusModeActive()) {
       this.was_visible_by_senses = true;
