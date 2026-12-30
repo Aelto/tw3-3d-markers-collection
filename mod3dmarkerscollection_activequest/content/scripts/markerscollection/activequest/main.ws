@@ -44,35 +44,40 @@ function TMDCAQ_refreshPinsAndOneliner() {
 
 @wrapMethod(CR4HudModuleQuests)
 function OnHighlightNextObjective(action: SInputAction) {
-  TMDCAQ_refreshPinsAndOneliner();
+  if (!theGame.GetGuiManager().IsAnyMenu())
+    TMDCAQ_refreshPinsAndOneliner();
 
   return wrappedMethod(action);
 }
 
 @wrapMethod(CR4HudModuleQuests)
 function OnQuestTrackingStarted(journalQuest: CJournalQuest) {
-  TMDCAQ_refreshPinsAndOneliner();
+  if (!theGame.GetGuiManager().IsAnyMenu())
+    TMDCAQ_refreshPinsAndOneliner();
 
   wrappedMethod(journalQuest);
 }
 
 @wrapMethod(CR4HudModuleQuests)
 function OnTrackedQuestUpdated(journalQuest: CJournalQuest) {
-  TMDCAQ_refreshPinsAndOneliner();
+  if (!theGame.GetGuiManager().IsAnyMenu())
+    TMDCAQ_refreshPinsAndOneliner();
 
   wrappedMethod(journalQuest);
 }
 
 @wrapMethod(CR4HudModuleQuests)
 function OnTrackedQuestObjectivesUpdated(journalObjective: CJournalQuestObjective) {
-  TMDCAQ_refreshPinsAndOneliner();
+  if (!theGame.GetGuiManager().IsAnyMenu())
+    TMDCAQ_refreshPinsAndOneliner();
 
   wrappedMethod(journalObjective);
 }
 
 @wrapMethod(CR4HudModuleQuests)
 function OnTrackedQuestObjectiveHighlighted(journalObjective: CJournalQuestObjective, objectiveIndex: int) {
-  TMDCAQ_refreshPinsAndOneliner();
+  if (!theGame.GetGuiManager().IsAnyMenu())
+    TMDCAQ_refreshPinsAndOneliner();
 
   wrappedMethod(journalObjective, objectiveIndex);
 }
@@ -81,14 +86,16 @@ function OnTrackedQuestObjectiveHighlighted(journalObjective: CJournalQuestObjec
 function UpdateObjectives() {
   wrappedMethod();
 
-  TMDCAQ_refreshPinsAndOneliner();
+  if (!theGame.GetGuiManager().IsAnyMenu())
+    TMDCAQ_refreshPinsAndOneliner();
 }
 
 @wrapMethod(CR4HudModuleQuests)
 function HighlightObjective(objective: CJournalQuestObjective) {
   wrappedMethod(objective);
 
-  TMDCAQ_refreshPinsAndOneliner();
+  if (!theGame.GetGuiManager().IsAnyMenu())
+    TMDCAQ_refreshPinsAndOneliner();
 }
 
 ////////////////////////////////////////////////////////////////////////////////
