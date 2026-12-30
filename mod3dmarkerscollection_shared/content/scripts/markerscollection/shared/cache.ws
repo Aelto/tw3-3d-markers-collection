@@ -7,7 +7,9 @@ class TDMC_Cache {
   // they offer common patterns & timers to reduce code duplication and improve
   // performances thanks to caching.
 
-  public function initialize() {}
+  public function initialize() {
+    this.loadLocalMapPins();
+  }
   public function onIntervalFast() {}
   public function onIntervalMedium() {
     this.cacheLocalMapPins();
@@ -17,8 +19,12 @@ class TDMC_Cache {
   // caching methods, they can be @wrapMethod to be extend and offer more precise
   // caching if needed.
 
-  private var local_map_pins: array<SCommonMapPinInstance>;
   public function cacheLocalMapPins() {
+    this.loadLocalMapPins();
+  }
+
+  private var local_map_pins: array<SCommonMapPinInstance>;
+  private function loadLocalMapPins() {
     this.local_map_pins = theGame
         .GetCommonMapManager()
         .GetMapPinInstances(theGame.GetWorld().GetPath());

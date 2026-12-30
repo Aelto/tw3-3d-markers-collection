@@ -3,12 +3,7 @@ var merchants_oneliners: array<TDMCME_Oneliner>;
 
 @wrapMethod(TDMC_Cache)
 function initialize() {
-  var local_map_pins: array<SCommonMapPinInstance>;
   wrappedMethod();
-
-  local_map_pins = theGame
-      .GetCommonMapManager()
-      .GetMapPinInstances(theGame.GetWorld().GetPath());
 
   // builds a list of specialized oneliners that each look for a specific type
   // of map pin. Each oneliner caches a pre-filtered list of pins to make future
@@ -19,7 +14,7 @@ function initialize() {
       .prepare(
         "icon_purse.png",
         'Shopkeeper',
-        local_map_pins
+        this.local_map_pins
       )
   );
 
@@ -28,7 +23,7 @@ function initialize() {
       .prepare(
         "icon_blacksmith.png",
         'Blacksmith',
-        local_map_pins
+        this.local_map_pins
       )
   );
 
@@ -37,7 +32,7 @@ function initialize() {
       .prepare(
         "icon_armorer.png",
         'Armorer',
-        local_map_pins
+        this.local_map_pins
       )
   );
 
@@ -46,7 +41,7 @@ function initialize() {
       .prepare(
         "icon_barber.png",
         'Hairdresser',
-        local_map_pins
+        this.local_map_pins
       )
   );
 
@@ -55,7 +50,7 @@ function initialize() {
       .prepare(
         "icon_alchemy.png",
         'Alchemic',
-        local_map_pins
+        this.local_map_pins
       )
   );
 
@@ -64,7 +59,7 @@ function initialize() {
       .prepare(
         "icon_herbalist.png",
         'Herbalist',
-        local_map_pins
+        this.local_map_pins
       )
   );
 
@@ -73,7 +68,7 @@ function initialize() {
       .prepare(
         "icon_innkeeper.png",
         'Innkeeper',
-        local_map_pins
+        this.local_map_pins
       )
   );
 
