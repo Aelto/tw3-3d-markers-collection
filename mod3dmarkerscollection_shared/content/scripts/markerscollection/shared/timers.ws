@@ -46,6 +46,13 @@ function OnSpawned(spawnData : SEntitySpawnData) { // an event
   return result;
 }
 
+@wrapMethod(CCommonMapManager)
+function UpdateHud(mappinTag: name, mapPinType: name) {
+  wrappedMethod(mappinTag, mapPinType);
+
+  TDMC_CacheGet().cacheLocalMapPins();
+}
+
 @wrapMethod
 function SetMapPinStatus(
   type: EMapPinStatus,
