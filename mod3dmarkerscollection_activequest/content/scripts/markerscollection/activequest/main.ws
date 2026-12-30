@@ -110,7 +110,7 @@ class TDMCAQ_Oneliner extends TDMC_OnelinerWithCache {
 
     // then update the pin's text to match the currently tracked quest:
     this.setText(
-      "<img src='img://icons/inventory/other/squarecoin.dds' height='18' width='18' /><br/>"
+      "<img src='img://icons/markers/icon_quest_active.png' height='32' width='32' /><br/>"
       + "<font size='16'>"
       + GetLocStringById(tracked_quest.GetTitleStringId())
       + "</font>"
