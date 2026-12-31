@@ -64,6 +64,7 @@ function SetMapPinStatus(
   wrappedMethod(type, tag, value, dontChangeIfKnown, dontChangeIfDiscovered);
 
   TDMC_CacheGet().cacheLocalMapPins();
+  TDMC_CacheGet().onIntervalFast();
 }
 
 @wrapMethod
@@ -75,4 +76,5 @@ function EnableStaticMappin(
   wrappedMethod(tag, enable, isFastTravelPoint);
 
   TDMC_CacheGet().cacheLocalMapPins();
+  TDMC_CacheGet().onIntervalFast();
 }
