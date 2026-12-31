@@ -53,6 +53,17 @@ function UpdateHud(mappinTag: name, mapPinType: name) {
   TDMC_CacheGet().cacheLocalMapPins();
 }
 
+@wrapMethod(CR4CommonMenu)
+function OnClosingMenu() {
+  var result: bool;
+  result = wrappedMethod();	
+
+  TDMC_CacheGet().cacheLocalMapPins();
+  TDMC_CacheGet().onIntervalFast();
+  
+  return result;
+}
+
 @wrapMethod
 function SetMapPinStatus(
   type: EMapPinStatus,
