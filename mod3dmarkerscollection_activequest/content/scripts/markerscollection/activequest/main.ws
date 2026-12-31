@@ -132,11 +132,11 @@ class TDMCAQ_Oneliners {
   }
 
   public function updateToCurrentlyTrackedQuest() {
-    var tracked_quest: CJournalQuest;
+    var previous_quest: CJournalQuest = this.tracked_quest;
     var tracked_pins: array<SCommonMapPinInstance>;
     var k: int;
 
-    tracked_quest = theGame.GetJournalManager()
+    this.tracked_quest = theGame.GetJournalManager()
       .GetTrackedQuest();
 
     for (k = 0; k < this.cached_map_pins.Size(); k += 1) {
@@ -144,9 +144,7 @@ class TDMCAQ_Oneliners {
         tracked_pins.PushBack(this.cached_map_pins[k]);
       }
     }
-    if (this.tracked_quest != tracked_quest || this.oneliners.Size() != tracked_pins.Size()) {
-      this.tracked_quest = tracked_quest;
-
+    if (this.tracked_quest != previous_quest || this.oneliners.Size() != tracked_pins.Size()) {
       for (k = 0; k < this.oneliners.Size(); k += 1) {
         this.oneliners[k].unregister();
       }
