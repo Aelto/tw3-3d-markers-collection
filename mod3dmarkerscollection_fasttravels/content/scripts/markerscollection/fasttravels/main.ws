@@ -60,4 +60,13 @@ class TDMCFT_Oneliner extends TDMC_OnelinerUnique {
   protected function shouldMapPinBeCached(out pin: SCommonMapPinInstance): bool {
     return pin.type == this.visible_type;
   }
+
+  protected function setPositionIfCloser(
+    player_position: Vector,
+    out other: SCommonMapPinInstance
+  ) {
+    if (!other.isDiscovered) return;
+
+    super.setPositionIfCloser(player_position, other);
+  }
 }
