@@ -45,3 +45,35 @@ function OnSpawned(spawnData : SEntitySpawnData) { // an event
 
   return result;
 }
+
+@wrapMethod(CCommonMapManager)
+function UpdateHud(mappinTag: name, mapPinType: name) {
+  wrappedMethod(mappinTag, mapPinType);
+
+  TDMC_CacheGet().cacheLocalMapPins();
+}
+
+@wrapMethod(CR4CommonMenu)
+function OnClosingMenu() {
+  var result: bool;
+  result = wrappedMethod();	
+
+  TDMC_CacheGet().cacheLocalMapPins();
+  TDMC_CacheGet().onIntervalFast();
+  
+  return result;
+}
+
+@wrapMethod
+function SetMapPinStatus(
+  type: EMapPinStatus,
+  tag: name,
+  value: bool,
+  dontChangeIfKnown: bool,
+  dontChangeIfDiscovered: bool
+) {
+  wrappedMethod(type, tag, value, dontChangeIfKnown, dontChangeIfDiscovered);
+
+  TDMC_CacheGet().cacheLocalMapPins();
+  TDMC_CacheGet().onIntervalFast();
+}
