@@ -61,7 +61,7 @@ class TDMCNB_Oneliner extends TDMC_OnelinerUnique {
   }
 
   protected function shouldMapPinBeCached(out pin: SCommonMapPinInstance): bool {
-    return pin.type == this.visible_type;
+    return pin.visibleType == this.visible_type;
   }
 
   protected function setPositionIfCloser(
